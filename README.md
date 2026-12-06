@@ -16,9 +16,9 @@ A personal app for records of your relationships, built from the open-source Sun
 
 ---
 
-# Sunburst Smorgasbord
+# [Sunburst Smorgasbord](https://github.com/duizendnegen/sunburst-smorgasbord)
 
-This is a tool to help you discuss and explore the relationships you'd like with your loved ones.
+This is a tool to help you discuss and explore the relationships you'd like with your loved ones. (check out the open source running site: https://smorgasbord.plusx.black/)
 
 ## Documentation
 
