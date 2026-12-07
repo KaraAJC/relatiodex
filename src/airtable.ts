@@ -72,9 +72,14 @@ export const updateRelationship = (id: string, fields: any) : Promise<AirtableRe
 }
 
 export const listBoardsForRelationship = (relationshipId: string) : Promise<AirtableRecord[]> => {
-  const formula = encodeURIComponent(`{Relationship}="${relationshipId}"`);
-  return request(`Boards?filterByFormula=${formula}&sort[0][field]=Start date&sort[0][direction]=desc`)
-    .then((data) => data.records);
+  // filterByFormula compares a linked-record field to the linked records'
+  // primary values, not their IDs, so a record-ID formula matches nothing.
+  // The API does return record IDs for linked fields, so filter here instead.
+  return request("Boards?sort[0][field]=Start date&sort[0][direction]=desc")
+    .then((data) => data.records)
+    .then((records) => records.filter(
+      (record) => ((record.fields && record.fields.Relationship) || []).includes(relationshipId)
+    ));
 }
 
 export const getBoard = (id: string) : Promise<AirtableRecord> => {
