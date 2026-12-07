@@ -91,9 +91,25 @@ const HomePage = () : JSX.Element => {
   return (
     <section className="section">
       <div className="container content">
-        <h1 className="title">{t("home.title")}</h1>
+        <h1 className="title">RelatioDex</h1>
 
         {loadError && <p className="has-text-danger">{loadError}</p>}
+
+        <h2 className="title is-3">{t("home.title")}</h2>
+
+        {relationships === null
+          ? <p>{t("home.loading")}</p>
+          : <div className="list">
+            {relationships.map((relationship) => (
+              <a
+                key={relationship.id}
+                className="list-item"
+                href={`#/relationship/${relationship.id}`}>
+                {relationship.fields.Name || t("home.unnamed")}
+              </a>
+            ))}
+            {relationships.length === 0 && <p>{t("home.empty")}</p>}
+          </div>}
 
         <div className="field is-grouped">
           <div className="control is-expanded">
@@ -113,20 +129,6 @@ const HomePage = () : JSX.Element => {
               onClick={() : void => { addRelationship(); }}>{t("home.add")}</button>
           </div>
         </div>
-
-        {relationships === null
-          ? <p>{t("home.loading")}</p>
-          : <div className="list">
-            {relationships.map((relationship) => (
-              <a
-                key={relationship.id}
-                className="list-item"
-                href={`#/relationship/${relationship.id}`}>
-                {relationship.fields.Name || t("home.unnamed")}
-              </a>
-            ))}
-            {relationships.length === 0 && <p>{t("home.empty")}</p>}
-          </div>}
       </div>
     </section>
   );

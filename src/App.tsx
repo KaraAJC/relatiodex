@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 
+import "./App.scss";
+
 import HomePage from "./components/HomePage/HomePage";
 import RelationshipPage from "./components/RelationshipPage/RelationshipPage";
 import BoardPage from "./components/BoardPage/BoardPage";

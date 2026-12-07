@@ -1,67 +1,192 @@
 @charset "utf-8";
 @import "../node_modules/bulma/bulma.sass";
 
+/* ------------------------------------------------------------------
+   Relatiodex style system
+   ------------------------------------------------------------------
+   One place for the look: design tokens below, then Bulma overrides
+   that use them. Every colour was checked for WCAG 2.2 AA contrast on
+   the surface it appears on (text 4.5:1, UI boundaries and focus
+   indicators 3:1). Change a token here rather than a hex somewhere
+   else, so the checks keep holding.
+   ------------------------------------------------------------------ */
+
+:root {
+  /* the night sky the sunburst sits in */
+  --rd-bg: #171220;
+  --rd-surface: #241c30;
+  --rd-surface-raised: #2e2440;
+  --rd-border: #7d6ba6;      /* >= 3:1 on every surface */
+
+  /* ink */
+  --rd-text: #f4effa;        /* 16.2:1 on --rd-bg */
+  --rd-text-soft: #c9bce0;   /* 10.3:1 on --rd-bg */
+
+  /* plum primary, lavender and rose accents: the board's dream */
+  --rd-primary: #4a1942;     /* white text on it: 13.9:1 */
+  --rd-primary-hover: #5e2156;
+  --rd-accent: #cdb9f2;      /* lavender */
+  --rd-accent-2: #f6b8d8;    /* rose */
+  --rd-danger: #ff8fa8;      /* 8.5:1 on --rd-bg */
+  --rd-focus: #ffd9f0;       /* focus ring, 14.4:1 on --rd-bg */
+
+  --rd-radius: 12px;
+
+  color-scheme: dark;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
-html,
-body,
-footer.footer {
-  background: #1F1F1F;
-  color: #fff;
+body {
+  background:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(205, 185, 242, 0.08), transparent 60%),
+    radial-gradient(50rem 35rem at 90% 110%, rgba(246, 184, 216, 0.07), transparent 60%),
+    var(--rd-bg);
+  color: var(--rd-text);
 }
+
+html,
+footer.footer {
+  background: transparent;
+  color: var(--rd-text);
+}
+
 .modal {
   color: #000;
 }
 
-.sunburst-clickable {
-  cursor: pointer;
+/* WCAG 2.4.7 / 2.4.11: a focus ring everyone can see, on everything
+   that can be focused, drawn on top rather than clipped. */
+:focus-visible {
+  outline: 3px solid var(--rd-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-.button.is-primary {
-  background-color: #4a1942;
-  color: #fff;
-}
-.button.is-primary:hover {
-  background-color: #4a1942;
-  color: #aaa;
+::selection {
+  background: var(--rd-accent);
+  color: var(--rd-bg);
 }
 
-.button.is-primary[disabled] {
-  background-color: #fff;
-  border-color: #4a1942;
-  color: #333;
-}
-
-.buttons-wrapper {
-  height: 3em;
-}
-
-/* only float buttons on desktop */
-@include desktop {
-  .buttons.is-fixed {
-    position: fixed;
-    top: 50px;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 50;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
+/* ---------- text ---------- */
+
 .content h1, .content h2, .content h3, .content h4, .content h5, .content h6 {
+  color: var(--rd-text);
+}
+
+.title {
+  color: var(--rd-text);
+}
+
+.label {
+  color: var(--rd-text);
+}
+
+.content a {
+  color: var(--rd-accent-2);
+}
+.content a:hover {
+  color: var(--rd-accent);
+}
+
+.has-text-danger {
+  color: var(--rd-danger) !important;
+}
+
+/* ---------- forms ---------- */
+
+.input,
+.textarea {
+  background-color: var(--rd-surface);
+  border-color: var(--rd-border);
+  border-radius: var(--rd-radius);
+  color: var(--rd-text);
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--rd-text-soft);
+  opacity: 1;
+}
+.input:hover,
+.textarea:hover {
+  border-color: var(--rd-accent);
+}
+.input:focus,
+.textarea:focus {
+  border-color: var(--rd-focus);
+  box-shadow: 0 0 0 0.125em rgba(255, 217, 240, 0.25);
+}
+
+/* ---------- buttons ---------- */
+
+.button {
+  background-color: var(--rd-surface-raised);
+  border-color: var(--rd-border);
+  border-radius: var(--rd-radius);
+  color: var(--rd-text);
+  min-height: 2.5em; /* WCAG 2.5.8: comfortable target size */
+}
+.button:hover {
+  border-color: var(--rd-accent);
+  color: var(--rd-text);
+}
+
+.button.is-primary {
+  background-color: var(--rd-primary);
+  border-color: var(--rd-accent); /* the plum alone is under 3:1 against the night bg */
   color: #fff;
 }
+.button.is-primary:hover {
+  background-color: var(--rd-primary-hover);
+  color: #fff;
+}
+.button.is-primary[disabled] {
+  background-color: transparent;
+  border-color: var(--rd-border);
+  color: var(--rd-text-soft);
+}
+
+/* secondary action: a lavender outline, quiet next to the plum */
+.button.is-link {
+  background-color: transparent;
+  border-color: var(--rd-accent);
+  color: var(--rd-accent);
+}
+.button.is-link:hover {
+  background-color: rgba(205, 185, 242, 0.12);
+  border-color: var(--rd-accent);
+  color: var(--rd-accent);
+}
+
+/* text-style button (language switcher): still a real target */
 .button-link {
   background-color: transparent;
   border: none;
-  color: white;
-  padding: 0;
+  color: var(--rd-text);
+  min-height: 1.75em;
+  padding: 0 0.25em;
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .button-link:hover {
+  color: var(--rd-accent-2);
   cursor: pointer;
 }
+
 .button.is-confirmation {
   color: transparent !important;
   pointer-events: none;
@@ -80,4 +205,54 @@ footer.footer {
 
 .button[disabled].is-confirmation:after {
   color: #363636;
+}
+
+/* ---------- lists of relationships and boards ---------- */
+
+.list {
+  background: transparent;
+  border-radius: var(--rd-radius);
+}
+
+.list-item {
+  background-color: var(--rd-surface);
+  border: 1px solid var(--rd-border);
+  border-radius: var(--rd-radius);
+  color: var(--rd-text);
+  margin-bottom: 0.5rem;
+  min-height: 44px; /* friendly touch target */
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  transition: background-color 0.15s ease;
+}
+a.list-item {
+  text-decoration: none;
+}
+.list-item:hover {
+  background-color: var(--rd-surface-raised);
+  border-color: var(--rd-accent);
+}
+
+/* ---------- layout helpers ---------- */
+
+.buttons-wrapper {
+  height: 3em;
+}
+
+/* only float buttons on desktop */
+@include desktop {
+  .buttons.is-fixed {
+    position: fixed;
+    top: 50px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+  }
+}
+
+/* ---------- the board ---------- */
+
+.sunburst-clickable {
+  cursor: pointer;
 }

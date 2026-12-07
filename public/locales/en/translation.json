@@ -20,10 +20,10 @@
     "back_to_home": "Back to relationships"
   },
   "home": {
-    "title": "Your relationships",
+    "title": "Your Relationships",
     "loading": "Loading…",
     "unnamed": "Unnamed",
-    "empty": "No relationships yet. Add the first person above.",
+    "empty": "No relationships yet. Add the first person below.",
     "add_placeholder": "Add a person's name",
     "add": "Add relationship",
     "token_title": "Connect your Airtable",

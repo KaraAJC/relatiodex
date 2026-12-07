@@ -67,6 +67,24 @@ const Smorgasbord = ({ onElementClick, nodes: nodesProp } : SmorgasbordProps) : 
     }
   }
 
+  // WCAG: wedge labels are 12px, so they need 4.5:1 against the wedge
+  // colour. YES wedges keep their vibrant rainbow colour, which white
+  // text fails on the yellow-to-green hues, so pick whichever of white
+  // and black contrasts more with this wedge's colour.
+  const getTextFill = (d: any) : string => {
+    if (!d.depth || d.data.state !== "YES") {
+      return "#fff";
+    }
+    const c = d3.rgb(d.color.darker(1));
+    const lin = (v: number) : number => {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    };
+    const luminance = 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+    // 0.1791 is where the white and black contrasts cross over.
+    return luminance > 0.1791 ? "#000000" : "#ffffff";
+  }
+
   const calculateRotationFor = (clickX, clickY) : number => {
     let rootClientRect = document.getElementsByClassName("flavour-root-node")[0].getBoundingClientRect();
     let rootCenterX = rootClientRect.left + ((rootClientRect.right - rootClientRect.left) / 2);
@@ -161,7 +179,7 @@ const Smorgasbord = ({ onElementClick, nodes: nodesProp } : SmorgasbordProps) : 
             </path>}
           <text
             transform={getTextTransform(d)}
-            fill="#fff"
+            fill={getTextFill(d)}
             fillOpacity="1.0"
             dy="0.32em"
             style={{fontFamily: "sans-serif", fontSize: "12px", textAnchor: "middle"}}>
