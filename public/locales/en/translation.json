@@ -82,6 +82,25 @@
     "confirm": "Yes, reset",
     "cancel": "No, cancel"
   },
+  "descriptions": {
+    "hint": "Hover or select a category to see what it means.",
+    "categories_label": "Relationship categories",
+    "caregiving": "Caring for each other and what you share: looking after each other's health, being reliable when emergencies hit, caring for family, children, animals or plants together, and facing end of life and death side by side.",
+    "collaboration": "Working and creating together: shared projects, teaching and organizing, colleagues and business partnership, and creative pursuits from music and art to martial arts.",
+    "communication": "How you stay in touch: how often you connect, from daily to whenever, and by what means: in person, phone, text, or writing.",
+    "companionship": "Enjoying each other's company: playfulness, shared activities and interests, friendship, and talking for hours about ideas and life.",
+    "domesticity": "Sharing a home life: sharing a dwelling and a sleeping space, routines, chores, cooking together, and sharing meals.",
+    "emotional_intimacy": "Emotional closeness and support: being vulnerable, listening and empathy, being each other's confidante, love languages, and sharing values and beliefs.",
+    "exclusivity": "What you keep just between the two of you: agreements about sexual, emotional, social, or structural exclusivity, and what (if anything) is reserved for this relationship alone.",
+    "finances": "How money weaves into the relationship: shared accounts, payments, property, shared responsibilities, and supporting each other financially.",
+    "kink": "Exploring kink and power exchange together: sadomasochism, fetishes, D/s and M/s, and the trust and negotiation they ask for.",
+    "labels": "The words you use for each other: partner, friend, datemate, chosen family, and what those names mean (or don't) to you both.",
+    "legal_arrangements": "The formal ties the state recognizes: marriage, civil partnership, adoption, power of attorney, executor of a will, and business partnership.",
+    "partnership": "Building a shared life and future: shared goals and values, commitment, routine, embracing change, and being each other's teammate.",
+    "physical_intimacy": "Physical closeness and touch: hugs, kisses, cuddles, massage, hand-holding, body contact, and sexual connection, at whatever level you both want.",
+    "societal_constraints": "How the outside world shapes what's possible for you: the systems of oppression and privilege around race, class, gender, ability, citizenship, sexual orientation, and more that your relationship lives within.",
+    "spirituality": "Sharing meaning and belief: shared ritual or prayer, shared beliefs, and exploring life's big questions together."
+  },
   "footer": {
     "disclaimer": "<a href=\"https://github.com/duizendnegen/sunburst-smorgasbord\">Open source</a>; made with <a href=\"https://d3js.org/\">D3</a>, based on their <a href=\"https://observablehq.com/@d3/sunburst\">Sunburst diagram</a>.<br />No cookies, no tracking, no data collected. Local storage used to make sure you don't have to start over every time you load the website. Sweet.",
     "languages": "Available in"

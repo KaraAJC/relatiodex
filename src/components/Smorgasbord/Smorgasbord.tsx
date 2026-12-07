@@ -30,6 +30,12 @@ const Smorgasbord = ({ onElementClick, nodes: nodesProp } : SmorgasbordProps) : 
   const [ globalRotation, setGlobalRotation ] = useState(0.0);
   const [ previousRotation, setPreviousRotation ] = useState(0.0);
   const [ dragStart, setDragStart ] = useState({x: null, y: null});
+  // Key of the top-level category currently under the pointer, whose
+  // description is shown below the board.
+  const [ describedKey, setDescribedKey ] = useState<string | null>(null);
+  // Key pinned by activating a category button; it stays until another
+  // button is activated, or the same one is activated again.
+  const [ activeKey, setActiveKey ] = useState<string | null>(null);
   
   // Construct an arc generator.
   const getArc = d3.arc<d3.HierarchyRectangularNode<Flavour>>()
@@ -139,55 +145,86 @@ const Smorgasbord = ({ onElementClick, nodes: nodesProp } : SmorgasbordProps) : 
     setDragSubject(null);
   }
 
-  return <svg
-    xmlns="http://www.w3.org/2000/svg"
-    ref={svgRef}
-    width={diameter}
-    height={diameter}
-    viewBox="-576 -576 1152 1152"
-    id='smorgasbordImage'
-    // only listen to mouse move event; touch screen moves get confused between scrolling and rotating
-    // TODO should implement a different gesture for mobile
-    onMouseMove={(e) : void => { updateDrag(e) }} 
-    onPointerUp={(e) : void => { endDrag(e, null) }}
-    onPointerLeave={(e) : void => { endDrag(e, null) }}>
-    <defs>
-      {/* "Maybe, let's talk" is drawn as the flavour colour striped with the
+  // The largest categories, in board order: one simple button each.
+  const categoryKeys = nodes.filter(d => d.depth === 1).map(d => d.data.key);
+  // Hovering (pointer or keyboard focus) wins over the pinned choice.
+  const shownKey = describedKey ?? activeKey;
+
+  return <>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      ref={svgRef}
+      width={diameter}
+      height={diameter}
+      viewBox="-576 -576 1152 1152"
+      id='smorgasbordImage'
+      // only listen to mouse move event; touch screen moves get confused between scrolling and rotating
+      // TODO should implement a different gesture for mobile
+      onMouseMove={(e) : void => { updateDrag(e) }} 
+      onPointerUp={(e) : void => { endDrag(e, null) }}
+      onPointerLeave={(e) : void => { endDrag(e, null); setDescribedKey(null); }}>
+      <defs>
+        {/* "Maybe, let's talk" is drawn as the flavour colour striped with the
           NO colour, so it reads as something between a yes and a no. */}
-      <pattern id="maybeStripes" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="5" height="10" fill="#000"></rect>
-      </pattern>
-    </defs>
-    {nodes
-      .map((d) : JSX.Element => (
-        <g key={d.data.uuid}
-          onPointerDown={(e) : void => { startDrag(e, d) }}
-          onPointerUp={(e) : void => { endDrag(e, d) }}
-          className={d.parent === null ? "flavour-root-node" : ""}
-          transform={getGTransform(d)}>
-          <path
-            d={getArc(d)}
-            fill={getColor(d)}
-            fillOpacity="1.0">
-          </path>
-          {d.data.state === "MAYBE" &&
+        <pattern id="maybeStripes" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="10" fill="#000"></rect>
+        </pattern>
+      </defs>
+      {nodes
+        .map((d) : JSX.Element => (
+          <g key={d.data.uuid}
+            onPointerDown={(e) : void => { startDrag(e, d) }}
+            onPointerUp={(e) : void => { endDrag(e, d) }}
+            className={d.parent === null ? "flavour-root-node" : ""}
+            transform={getGTransform(d)}>
+            <path
+              d={getArc(d)}
+              fill={getColor(d)}
+              fillOpacity="1.0">
+            </path>
+            {d.data.state === "MAYBE" &&
             <path
               d={getArc(d)}
               fill="url(#maybeStripes)"
               fillOpacity="1.0"
               pointerEvents="none">
             </path>}
-          <text
-            transform={getTextTransform(d)}
-            fill={getTextFill(d)}
-            fillOpacity="1.0"
-            dy="0.32em"
-            style={{fontFamily: "sans-serif", fontSize: "12px", textAnchor: "middle"}}>
-            { d.data.key ? t("flavours." + d.data.key) : d.data.name }
-          </text>
-        </g>
+            <text
+              transform={getTextTransform(d)}
+              fill={getTextFill(d)}
+              fillOpacity="1.0"
+              dy="0.32em"
+              style={{fontFamily: "sans-serif", fontSize: "12px", textAnchor: "middle"}}>
+              { d.data.key ? t("flavours." + d.data.key) : d.data.name }
+            </text>
+          </g>
+        ))}
+    </svg>
+    <div className="smorgasbord-categories" role="group" aria-label={t("descriptions.categories_label")}>
+      {categoryKeys.map((key) : JSX.Element => (
+        <button
+          key={key}
+          type="button"
+          className="smorgasbord-category-button"
+          aria-pressed={activeKey === key}
+          onPointerEnter={() : void => { setDescribedKey(key); }}
+          onPointerLeave={() : void => { setDescribedKey(null); }}
+          onFocus={() : void => { setDescribedKey(key); }}
+          onBlur={() : void => { setDescribedKey(null); }}
+          onClick={() : void => { setActiveKey(activeKey === key ? null : key); }}>
+          {t("flavours." + key)}
+        </button>
       ))}
-  </svg>;
+    </div>
+    <div className="smorgasbord-description" aria-live="polite">
+      {shownKey
+        ? <>
+          <strong>{t("flavours." + shownKey)}</strong>
+          <span>{t("descriptions." + shownKey)}</span>
+        </>
+        : <span>{t("descriptions.hint")}</span>}
+    </div>
+  </>;
 }
 
 export default Smorgasbord;

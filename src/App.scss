@@ -312,3 +312,52 @@ a.list-item {
 .sunburst-clickable {
   cursor: pointer;
 }
+
+/* ---------- category descriptions ---------- */
+
+/* simple activators: hover or keyboard focus previews a category,
+   activating one (click / Enter) pins its description */
+.smorgasbord-categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: 720px;
+  margin: 0.75rem auto 0.5rem;
+}
+
+.smorgasbord-category-button {
+  background-color: transparent;
+  border: 1px solid var(--rd-border);
+  border-radius: var(--rd-radius);
+  color: var(--rd-text);
+  font-size: 0.85rem;
+  min-height: 2.25em;
+  padding: 0.1em 0.75em;
+  cursor: pointer;
+}
+.smorgasbord-category-button:hover {
+  border-color: var(--rd-accent);
+}
+.smorgasbord-category-button[aria-pressed="true"] {
+  background-color: var(--rd-primary);
+  border-color: var(--rd-accent);
+  color: #fff;
+}
+
+.smorgasbord-description {
+  max-width: 640px;
+  min-height: 3.5em;
+  margin: 0.75rem auto 0;
+  padding: 0.75rem 1rem;
+  background-color: var(--rd-surface);
+  border: 1px solid var(--rd-border);
+  border-radius: var(--rd-radius);
+  color: var(--rd-text);
+
+  strong {
+    color: var(--rd-text);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+}
