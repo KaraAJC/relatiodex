@@ -94,7 +94,7 @@ const InvitePage = ({ data } : { data: string | null }) : JSX.Element => {
       </div>
       <div className="container content has-text-centered">
         <div className="buttons has-addons is-centered">
-          <ExportAsImageButton></ExportAsImageButton>
+          <ExportAsImageButton boardMeta={shared?.meta || { name: "", startDate: "", endDate: "" }}></ExportAsImageButton>
           <button className="button is-link" onClick={() : void => { setComparing(!comparing); }}>
             {comparing ? t("invite.build_again") : t("invite.compare")}
           </button>

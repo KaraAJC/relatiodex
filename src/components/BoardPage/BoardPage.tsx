@@ -177,10 +177,14 @@ const BoardPage = ({ id } : { id: string }) : JSX.Element => {
             <div className={ buttonsFloating
               ? "buttons has-addons is-centered is-fixed"
               : "buttons has-addons is-centered"}>
-              <ExportAsImageButton></ExportAsImageButton>
-              <ExportMarkdownButton></ExportMarkdownButton>
               <ImportMarkdownButton></ImportMarkdownButton>
               <EditButton onClick={() : void => { setEditModalActive(!editModalActive); }}></EditButton>
+              <button className="button is-primary" disabled={saving}
+                onClick={() : void => { saveBoard(); }}><strong>{saved ? t("relationship.saved") : t("board.save")}</strong></button>
+              <ExportMarkdownButton boardMeta={boardMeta}></ExportMarkdownButton>
+              <button className="button is-primary" disabled={sharing}
+                onClick={() : void => { shareBoard(); }}><strong>{t("board.share")}</strong></button>
+              <ExportAsImageButton boardMeta={boardMeta}></ExportAsImageButton>
               <ResetButton onClick={() : void => { setResetConfirmationModalActive(true); }}></ResetButton>
             </div>
           </div>
@@ -197,30 +201,39 @@ const BoardPage = ({ id } : { id: string }) : JSX.Element => {
       <section className="section">
         <div className="container content">
           <div className="board-meta field is-grouped is-grouped-multiline">
-            <div className="control is-expanded">
-              <input
-                aria-label={t("board.name")}
-                className="input"
-                type="text"
-                placeholder={t("board.name_placeholder")}
-                value={boardMeta.name}
-                onChange={(e) : void => { setBoardMeta({ ...boardMeta, name: e.target.value }); }}></input>
+            <div className="field is-expanded">
+              <label className="label" htmlFor="board-name">{t("board.name")}</label>
+              <div className="control">
+                <input
+                  id="board-name"
+                  className="input"
+                  type="text"
+                  placeholder={t("board.name_placeholder")}
+                  value={boardMeta.name}
+                  onChange={(e) : void => { setBoardMeta({ ...boardMeta, name: e.target.value }); }}></input>
+              </div>
             </div>
-            <div className="control">
-              <input
-                aria-label={t("board.start_date")}
-                className="input"
-                type="date"
-                value={boardMeta.startDate}
-                onChange={(e) : void => { setBoardMeta({ ...boardMeta, startDate: e.target.value }); }}></input>
+            <div className="field">
+              <label className="label" htmlFor="board-start-date">{t("board.start_date")}</label>
+              <div className="control">
+                <input
+                  id="board-start-date"
+                  className="input"
+                  type="date"
+                  value={boardMeta.startDate}
+                  onChange={(e) : void => { setBoardMeta({ ...boardMeta, startDate: e.target.value }); }}></input>
+              </div>
             </div>
-            <div className="control">
-              <input
-                aria-label={t("board.end_date")}
-                className="input"
-                type="date"
-                value={boardMeta.endDate}
-                onChange={(e) : void => { setBoardMeta({ ...boardMeta, endDate: e.target.value }); }}></input>
+            <div className="field">
+              <label className="label" htmlFor="board-end-date">{t("board.end_date")}</label>
+              <div className="control">
+                <input
+                  id="board-end-date"
+                  className="input"
+                  type="date"
+                  value={boardMeta.endDate}
+                  onChange={(e) : void => { setBoardMeta({ ...boardMeta, endDate: e.target.value }); }}></input>
+              </div>
             </div>
           </div>
         </div>
@@ -231,30 +244,23 @@ const BoardPage = ({ id } : { id: string }) : JSX.Element => {
             onElementClick={handleElementClick}></Smorgasbord>
         </div>
       </section>
-      <section className="section">
-        <div className="container content">
-          <div className="field is-grouped is-grouped-multiline">
-            <div className="control">
-              <button className="button is-primary" disabled={saving} onClick={() : void => { saveBoard(); }}>{t("board.save")}</button>
-            </div>
-            {saved && <p className="control">{t("relationship.saved")}</p>}
-            <div className="control">
-              <button className="button is-link" disabled={sharing} onClick={() : void => { shareBoard(); }}>{t("board.share")}</button>
-            </div>
-            {status === "Shared" && !inviteLink && <p className="control">{t("board.shared_status")}</p>}
-          </div>
-          {inviteLink && (
-            <div className="field">
-              <label className="label">{t("board.share_link_label")}</label>
-              <div className="control">
-                <textarea className="textarea" rows={3} readOnly value={inviteLink}
-                  onFocus={(e) : void => { e.target.select(); }}></textarea>
+      {(inviteLink || (status === "Shared" && !inviteLink)) && (
+        <section className="section">
+          <div className="container content">
+            {status === "Shared" && !inviteLink && <p>{t("board.shared_status")}</p>}
+            {inviteLink && (
+              <div className="field">
+                <label className="label">{t("board.share_link_label")}</label>
+                <div className="control">
+                  <textarea className="textarea" rows={3} readOnly value={inviteLink}
+                    onFocus={(e) : void => { e.target.select(); }}></textarea>
+                </div>
+                <p className="help">{t("board.share_link_help")}</p>
               </div>
-              <p className="help">{t("board.share_link_help")}</p>
-            </div>
-          )}
-        </div>
-      </section>
+            )}
+          </div>
+        </section>
+      )}
       <section className="section">
         <div className="container">
           <div className="content has-text-centered">

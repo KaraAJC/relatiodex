@@ -1,6 +1,16 @@
 import * as d3 from "d3";
-import Flavour from "./interfaces";
+import Flavour, { BoardMeta } from "./interfaces";
 import { radius } from "./constants";
+
+// Export file name: RelatioDex-Sunburst-board-for-<board name>-<MM-DD-YY>
+export const buildExportFilename = (boardMeta: BoardMeta, extension: string) : string => {
+  const safeName = (boardMeta.name || "").replace(/[\\/:*?"<>|]/g, "").trim() || "Untitled";
+  const date = boardMeta.startDate ? new Date(`${boardMeta.startDate}T00:00:00`) : new Date();
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  const dd = String(date.getDate()).padStart(2, "0");
+  const yy = String(date.getFullYear()).slice(-2);
+  return `RelatioDex-Sunburst-board-for-${safeName}-${mm}-${dd}-${yy}.${extension}`;
+}
 
 export const findAllDescendants = (flavours, flavourUuid) : Flavour[] => {
   let children = flavours

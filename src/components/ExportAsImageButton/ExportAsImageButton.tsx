@@ -1,7 +1,9 @@
 import saveAs from "file-saver";
 import { useTranslation } from "react-i18next";
+import { buildExportFilename } from "../../helpers";
+import { BoardMeta } from "../../interfaces";
 
-const ExportAsImageButton = () : JSX.Element => {
+const ExportAsImageButton = ({ boardMeta = { name: "", startDate: "", endDate: "" } } : { boardMeta?: BoardMeta }) : JSX.Element => {
   const { t } = useTranslation();
 
   const exportAsImage = () : void => {
@@ -20,7 +22,7 @@ const ExportAsImageButton = () : JSX.Element => {
   }
   
   const save = (dataBlob) : void => {
-    saveAs(dataBlob, "sunburst-smorgasbord.png");
+    saveAs(dataBlob, buildExportFilename(boardMeta, "png"));
   }
 
   const getCSSStyles = (parentElement) : string => {

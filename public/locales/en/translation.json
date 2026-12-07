@@ -7,9 +7,9 @@
     "language": "English",
     "name": "Board name",
     "name_placeholder": "Name this board",
-    "start_date": "Start date",
-    "end_date": "End date (optional)",
-    "save": "Save board",
+    "start_date": "Created at",
+    "end_date": "Valid until (optional)",
+    "save": "Save",
     "share": "Share",
     "shared_status": "This board has been shared before; press Share again to refresh the invite link with your latest changes.",
     "share_link_label": "Invite link",
@@ -56,9 +56,9 @@
     "local_only": "Your board stays in this browser; nothing is sent anywhere."
   },
   "button": {
-    "download_image": "Download as image",
+    "download_image": "Download as Image",
     "export_markdown": "Export",
-    "edit": "Edit",
+    "edit": "Customize",
     "import_markdown": "Import",
     "reset": "Reset"
   },

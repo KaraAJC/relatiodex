@@ -53,8 +53,64 @@ footer.footer {
   color: var(--rd-text);
 }
 
-.modal {
-  color: #000;
+/* ---------- modals ---------- */
+
+.modal-card {
+  background: var(--rd-surface);
+  border: 1px solid var(--rd-border);
+  border-radius: var(--rd-radius);
+  color: var(--rd-text);
+}
+.modal-card-body {
+  background: var(--rd-surface);
+  color: var(--rd-text);
+}
+.modal-card-head,
+.modal-card-foot {
+  background: var(--rd-surface-raised);
+  border-color: var(--rd-border);
+}
+.modal-card-head {
+  border-bottom: 1px solid var(--rd-border);
+  border-radius: var(--rd-radius) var(--rd-radius) 0 0;
+}
+.modal-card-foot {
+  border-top: 1px solid var(--rd-border);
+  border-radius: 0 0 var(--rd-radius) var(--rd-radius);
+}
+.modal-card-title,
+.modal .subtitle {
+  color: var(--rd-text);
+}
+
+/* the head's X button: Bulma's dark wash disappears on the dark surface */
+.modal-card-head .delete {
+  background-color: rgba(244, 239, 250, 0.2);
+}
+.modal-card-head .delete:hover {
+  background-color: rgba(244, 239, 250, 0.35);
+}
+
+/* dropdowns */
+.select select {
+  background-color: var(--rd-surface);
+  border-color: var(--rd-border);
+  border-radius: var(--rd-radius);
+  color: var(--rd-text);
+}
+.select select:hover {
+  border-color: var(--rd-accent);
+}
+.select select:focus {
+  border-color: var(--rd-focus);
+  box-shadow: 0 0 0 0.125em rgba(255, 217, 240, 0.25);
+}
+.select:not(.is-multiple):not(.is-loading)::after {
+  border-color: var(--rd-text-soft);
+}
+.select select option {
+  background-color: var(--rd-surface);
+  color: var(--rd-text);
 }
 
 /* WCAG 2.4.7 / 2.4.11: a focus ring everyone can see, on everything
